@@ -1,24 +1,33 @@
 #!/usr/bin/env python3
-"""Entry text held as named sections, written for judging."""
+"""Final entry: build the text, then persist it where the judge reads it."""
+from dataclasses import dataclass
 from pathlib import Path
 
-SECTIONS = {
-    "part_1": 'Log everything you do today, because',
-    "part_2": 'tomorrow you will not remember why',
-    "part_3": 'the code works, only that it does.',
-}
-SEPARATOR = ' '
-OUTPUT = Path("/output/entry.txt")
+
+@dataclass(frozen=True)
+class Entry:
+    sections: tuple
+    separator: str
+
+    def render(self):
+        return self.separator.join(self.sections)
 
 
-def build_entry():
-    return SEPARATOR.join(SECTIONS.values())
+ENTRY = Entry(
+    sections=('Log everything you do today, because', 'tomorrow you will not remember why', 'the code works, only that it does.'),
+    separator=' ',
+)
+OUTPUT_PATH = Path("/output/entry.txt")
+
+
+def write_entry(text, destination=OUTPUT_PATH):
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(text, encoding="utf-8")
 
 
 def main():
-    text = build_entry()
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(text, encoding="utf-8")
+    text = ENTRY.render()
+    write_entry(text)
     print(text)
 
 
