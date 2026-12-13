@@ -1,16 +1,24 @@
 #!/usr/bin/env python3
-"""Entry text, assembled from its parts and written for judging."""
-import os
+"""Entry text held as named sections, written for judging."""
+from pathlib import Path
 
-PARTS = ('Log everything you do today, because', 'tomorrow you will not remember why', 'the code works, only that it does.')
+SECTIONS = {
+    "part_1": 'Log everything you do today, because',
+    "part_2": 'tomorrow you will not remember why',
+    "part_3": 'the code works, only that it does.',
+}
 SEPARATOR = ' '
+OUTPUT = Path("/output/entry.txt")
+
+
+def build_entry():
+    return SEPARATOR.join(SECTIONS.values())
 
 
 def main():
-    text = SEPARATOR.join(PARTS)
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(text)
+    text = build_entry()
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT.write_text(text, encoding="utf-8")
     print(text)
 
 
